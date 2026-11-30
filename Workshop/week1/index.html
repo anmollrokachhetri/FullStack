@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyHub | Student Learning Resource Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER + NAV -->
+  <header class="site-header">
+    <div class="brand">
+      <img src="images/logo.svg" alt="StudyHub logo, a book shape on a purple square" class="brand-logo">
+      <div>
+        <h1>StudyHub</h1>
+        <p class="tagline">Notes, tutorials and tools for students</p>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#media">Media</a></li>
+        <li><a href="#announcements">Announcements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- MAIN LAYOUT: content + sidebar -->
+  <main class="layout">
+
+    <div class="content">
+
+      <!-- Intro -->
+      <section class="intro">
+        <h2>Learn at your own pace</h2>
+        <p>StudyHub is a place where students can find learning materials in one spot.
+           It has short course summaries, useful links, a video, and some music to help
+           you focus while you study.</p>
+        <a href="#courses" class="button">Browse courses</a>
+      </section>
+
+      <!-- COURSES: CSS Grid cards -->
+      <section id="courses">
+        <h2>Courses</h2>
+        <p>Pick a subject to get started. Each one has a short summary of what you will cover.</p>
+
+        <div class="card-grid">
+
+          <article class="card wide">
+            <img src="images/programming.svg" alt="A code editor window showing a simple function">
+            <div class="card-body">
+              <h3>Programming Basics</h3>
+              <p>Start with variables, loops and functions, then move on to writing
+                 small programs in Java, PHP and JavaScript. Good for first-year students.</p>
+              <ul>
+                <li>Variables and data types</li>
+                <li>Loops and conditions</li>
+                <li>Object oriented programming</li>
+              </ul>
+              <a href="https://www.w3schools.com/" class="card-link">Open course</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="images/maths.svg" alt="A curved graph of f(x) = x squared on a green background">
+            <div class="card-body">
+              <h3>Computational Maths</h3>
+              <p>Functions, graphs, vectors and matrices explained with simple examples.</p>
+              <a href="https://www.khanacademy.org/math" class="card-link">Open course</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="images/gamedev.svg" alt="A red game controller">
+            <div class="card-body">
+              <h3>Game Development</h3>
+              <p>Learn how game loops, sprites and 3D scenes work before you open an engine.</p>
+              <a href="https://docs.unity3d.com/" class="card-link">Open course</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="images/database.svg" alt="A blue database cylinder icon">
+            <div class="card-body">
+              <h3>Databases and SQL</h3>
+              <p>Tables, keys and queries. Practice SELECT, INSERT and JOIN step by step.</p>
+              <a href="https://www.w3schools.com/sql/" class="card-link">Open course</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- RESOURCES: lists, links, flex tags -->
+      <section id="resources">
+        <h2>Resources</h2>
+        <p>These are the sites I use the most when I am stuck.</p>
+
+        <ul class="resource-list">
+          <li><a href="https://developer.mozilla.org/">MDN Web Docs</a> for HTML, CSS and JavaScript reference</li>
+          <li><a href="https://www.php.net/">php.net</a> for the PHP manual</li>
+          <li><a href="https://flexboxfroggy.com/">Flexbox Froggy</a> for practising Flexbox</li>
+          <li><a href="https://cssgridgarden.com/">CSS Grid Garden</a> for practising Grid</li>
+        </ul>
+
+        <h3>Topics</h3>
+        <div class="tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">PHP</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Java</span>
+          <span class="tag">Algebra</span>
+          <span class="tag">Git</span>
+        </div>
+      </section>
+
+      <!-- MEDIA: figure, video, audio -->
+      <section id="media">
+        <h2>Media</h2>
+
+        <figure class="media-figure">
+          <img src="images/library.svg" alt="Colourful books lined up on a shelf">
+          <figcaption>Figure 1: A good study space starts with the right books.</figcaption>
+        </figure>
+
+        <div class="media-row">
+          <div class="media-box">
+            <h3>Intro video</h3>
+            <video controls width="100%">
+              <source src="media/intro.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+
+          <div class="media-box">
+            <h3>Focus music</h3>
+            <audio controls>
+              <source src="media/focus-music.mp3" type="audio/mpeg">
+              Your browser does not support the audio tag.
+            </audio>
+            <p class="note">Press play and keep it low while you read.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDY STEPS -->
+      <section id="steps">
+        <h2>How to study better</h2>
+        <ol>
+          <li>Read the lecture slides before class.</li>
+          <li>Try every tutorial exercise yourself.</li>
+          <li>Commit your work to Git as you go.</li>
+          <li>Ask your tutor when you are stuck for more than 20 minutes.</li>
+        </ol>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside id="announcements">
+      <h2>Announcements</h2>
+      <ul class="announce-list">
+        <li><strong>Week 1:</strong> Workshop is due on Friday at 11:45 PM.</li>
+        <li><strong>Week 7:</strong> Practical exam, 30% of the module.</li>
+        <li><strong>Week 13:</strong> Final site, demo and viva.</li>
+      </ul>
+
+      <h3>Quick tips</h3>
+      <p>Test your page at 375px, 768px and 1200px before you submit it.</p>
+      <p>Upload to the server and check the live link, since it works on my machine is not a submission.</p>
+    </aside>
+
+  </main>
+
+  <!-- FOOTER: CSS Grid -->
+  <footer id="contact">
+    <div class="footer-grid">
+      <div>
+        <h3>StudyHub</h3>
+        <p>A student learning resource platform built for 5CS045 Full Stack Web Development.</p>
+      </div>
+      <div>
+        <h3>Quick links</h3>
+        <ul>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#resources">Resources</a></li>
+          <li><a href="#media">Media</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>Herald College Kathmandu</p>
+        <p><a href="mailto:studyhub@example.com">studyhub@example.com</a></p>
+      </div>
+    </div>
+    <small>Week 1 Workshop, 5CS045 Full Stack Web Development.</small>
+  </footer>
+
+</body>
+</html>
