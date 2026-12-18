@@ -57,6 +57,37 @@ section {
   border-radius: 8px;
 }
 
+#courses form[method="get"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+#courses input[type="search"],
+#courses select,
+form input[type="text"],
+form input[type="number"],
+form textarea,
+form select {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+button {
+  background: #4f46e5;
+  color: white;
+  border: none;
+  padding: 0.45rem 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+}
+button:hover { background: #3730a3; }
+
 .cards {
   display: grid;
   grid-template-columns: 1fr;
@@ -78,6 +109,20 @@ section {
 #courses .card:first-child img {
   object-fit: contain;
   background: #1e1b4b;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+.pagination a {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  text-decoration: none;
+  color: #3730a3;
 }
 
 .media-row {

@@ -2,16 +2,49 @@
 require __DIR__ . '/connect.php';
 require_once __DIR__ . '/functions.php';
 
-$stmt = $pdo->prepare(
-  'SELECT c.CourseID, c.CourseName, c.Description, c.Level, c.LengthWeeks, c.Image, cat.CategoryName
-   FROM Course c
-   LEFT JOIN Category cat ON c.CategoryID = cat.CategoryID
-   ORDER BY c.CourseID DESC'
-);
+$search = trim($_GET['q'] ?? '');
+$categoryId = filter_var($_GET['course'] ?? '', FILTER_VALIDATE_INT);
+$page = max(1, (int) ($_GET['page'] ?? 1));
+$perPage = 10;
+
+$where = [];
+$params = [];
+if ($search !== '') {
+    $where[] = 'c.CourseName LIKE :search';
+    $params['search'] = '%' . $search . '%';
+}
+if ($categoryId !== false && $categoryId > 0) {
+    $where[] = 'c.CategoryID = :category';
+    $params['category'] = $categoryId;
+}
+
+$whereSql = $where ? ' WHERE ' . implode(' AND ', $where) : '';
+$fromSql = ' FROM Course c LEFT JOIN Category cat ON c.CategoryID = cat.CategoryID';
+
+$count = $pdo->prepare('SELECT COUNT(*)' . $fromSql . $whereSql);
+$count->execute($params);
+$totalRecords = (int) $count->fetchColumn();
+$totalPages = max(1, (int) ceil($totalRecords / $perPage));
+
+$page = min($page, $totalPages);
+$offset = ($page - 1) * $perPage;
+
+$sql = 'SELECT c.CourseID, c.CourseName, c.Description, c.Level, c.LengthWeeks, c.Image, cat.CategoryName'
+     . $fromSql . $whereSql
+     . ' ORDER BY c.CourseID DESC'
+     . ' LIMIT :limit OFFSET :offset';
+
+$stmt = $pdo->prepare($sql);
+foreach ($params as $key => $value) {
+    $stmt->bindValue(':' . $key, $value);
+}
+$stmt->bindValue(':limit', $perPage, PDO::PARAM_INT);
+$stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 $courses = $stmt->fetchAll();
 
-$beginnerCourses = getCoursesByLevel($courses, "Beginner");
+$categories = $pdo->query('SELECT CategoryID, CategoryName FROM Category ORDER BY CategoryName')->fetchAll();
+
 $summaries = getCourseSummaries($courses);
 $totalWeeks = getTotalWeeks($courses);
 ?>
@@ -48,9 +81,27 @@ $totalWeeks = getTotalWeeks($courses);
       <section id="courses">
         <h2>Courses</h2>
         <p>Pick a subject to get started. Each course has a short summary of what you will learn.</p>
+
+        <form method="get" action="index.php">
+          <input type="search" name="q" placeholder="Search courses"
+                 value="<?= htmlspecialchars($search) ?>">
+          <select name="course">
+            <option value="">All categories</option>
+            <?php foreach ($categories as $cat): ?>
+              <option value="<?= (int) $cat['CategoryID'] ?>"
+                <?= ($categoryId !== false && (int) $cat['CategoryID'] === $categoryId) ? 'selected' : '' ?>>
+                <?= htmlspecialchars($cat['CategoryName']) ?>
+              </option>
+            <?php endforeach; ?>
+          </select>
+          <button type="submit">Search</button>
+          <a href="index.php">Reset</a>
+        </form>
+
         <?php if (!$courses): ?>
           <p>No records found.</p>
         <?php endif; ?>
+
         <div class="cards">
           <?php foreach ($courses as $course): ?>
             <article class="card">
@@ -65,22 +116,22 @@ $totalWeeks = getTotalWeeks($courses);
             </article>
           <?php endforeach; ?>
         </div>
-      </section>
 
-      <section id="beginner">
-        <h2>Beginner Courses</h2>
-        <p>New to this? Start with these.</p>
-        <div class="cards">
-          <?php foreach ($beginnerCourses as $course): ?>
-            <article class="card">
-              <?php if (!empty($course["Image"])): ?>
-                <img src="uploads/<?= rawurlencode($course["Image"]) ?>" alt="<?= htmlspecialchars($course["CourseName"]) ?>">
-              <?php endif; ?>
-              <h3><?= htmlspecialchars($course["CourseName"]) ?></h3>
-              <p><?= htmlspecialchars($course["Description"] ?? '') ?></p>
-            </article>
-          <?php endforeach; ?>
-        </div>
+        <nav class="pagination" aria-label="Pagination">
+          <?php
+          for ($i = 1; $i <= $totalPages; $i++) {
+              $linkParams = ['page' => $i];
+              if ($search !== '') {
+                  $linkParams['q'] = $search;
+              }
+              if ($categoryId !== false && $categoryId > 0) {
+                  $linkParams['course'] = $categoryId;
+              }
+              $url = 'index.php?' . http_build_query($linkParams);
+              echo '<a href="' . htmlspecialchars($url) . '">' . $i . '</a> ';
+          }
+          ?>
+        </nav>
       </section>
 
       <section id="glance">

@@ -7,9 +7,10 @@ function readCourseForm($levels, $categories) {
         'description' => trim($_POST['description'] ?? ''),
         'level'       => $_POST['level'] ?? '',
         'weeks'       => trim($_POST['weeks'] ?? ''),
-        'category'    => $_POST['category'] ?? '',
+        'category'    => trim($_POST['category'] ?? ''),
     ];
     $errors = [];
+
     if ($data['name'] === '' || mb_strlen($data['name']) > 100) {
         $errors[] = 'Course name is required (max 100 characters).';
     }
@@ -19,36 +20,55 @@ function readCourseForm($levels, $categories) {
     if (!in_array($data['level'], $levels, true)) {
         $errors[] = 'Choose a level.';
     }
+
     $range = ['options' => ['min_range' => 1, 'max_range' => 52]];
     if (filter_var($data['weeks'], FILTER_VALIDATE_INT, $range) === false) {
         $errors[] = 'Length must be a whole number from 1 to 52.';
     }
-    if (!in_array($data['category'], array_column($categories, 'CategoryID'))) {
+
+    $categoryId = filter_var($data['category'], FILTER_VALIDATE_INT);
+    $categoryIds = array_map('intval', array_column($categories, 'CategoryID'));
+    if ($categoryId === false || $categoryId < 1 || !in_array($categoryId, $categoryIds, true)) {
         $errors[] = 'Choose a category.';
     }
+
     return [$data, $errors];
 }
 
 function uploadImage(&$errors) {
+    $maxSize = 2 * 1024 * 1024;
+    $allowed = [
+        'image/jpeg' => 'jpg',
+        'image/png'  => 'png',
+        'image/webp' => 'webp',
+    ];
+
     $file = $_FILES['file'] ?? null;
     if ($file === null || $file['error'] === UPLOAD_ERR_NO_FILE) {
         return null;
     }
-    if ($file['error'] !== UPLOAD_ERR_OK || $file['size'] > 2 * 1024 * 1024) {
-        $errors[] = 'Upload failed. The image must be 2 MB or less.';
+    if ($file['error'] !== UPLOAD_ERR_OK) {
+        $errors[] = 'The upload failed. Please try again.';
         return null;
     }
-    $allowed = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
-    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
+    if ($file['size'] > $maxSize) {
+        $errors[] = 'File is too large (maximum 2 MB).';
+        return null;
+    }
+
+    $finfo = new finfo(FILEINFO_MIME_TYPE);
+    $mime = $finfo->file($file['tmp_name']);
     if (!isset($allowed[$mime])) {
         $errors[] = 'Only JPG, PNG or WEBP images are allowed.';
         return null;
     }
+
     $name = bin2hex(random_bytes(16)) . '.' . $allowed[$mime];
     if (!move_uploaded_file($file['tmp_name'], __DIR__ . '/uploads/' . $name)) {
         $errors[] = 'The image could not be saved.';
         return null;
     }
+
     return $name;
 }
 
